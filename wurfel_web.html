@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wurfel Web — Professionelle Websites für kleine Unternehmen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #FF5F6D;
+            --purple: #8B5CF6;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Language Switcher */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.95);
+            padding: 8px 12px;
+            border-radius: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+
+        .lang-btn:hover {
+            color: var(--dark);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--coral), var(--purple));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, #fff5f5 0%, #f3e8ff 50%, #fff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,95,109,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            color: white;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease 0.1s both;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255,95,109,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,95,109,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e9ecef;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Services */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--coral), var(--purple));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .service-price {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(255,95,109,0.1), rgba(139,92,246,0.1));
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--purple);
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            background: var(--dark);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-info {
+            padding: 30px;
+            background: white;
+            flex: 1;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .portfolio-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            background: linear-gradient(135deg, rgba(255,95,109,0.1), rgba(139,92,246,0.1));
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--purple);
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+            color: var(--coral);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: gap 0.3s;
+        }
+
+        .portfolio-link:hover {
+            gap: 10px;
+        }
+
+        /* Process */
+        .process {
+            background: linear-gradient(135deg, var(--dark) 0%, #2d2d44 100%);
+            color: white;
+        }
+
+        .process .section-header h2,
+        .process .section-header p {
+            color: white;
+        }
+
+        .process .section-header p {
+            opacity: 0.8;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--coral), var(--purple));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-step h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .process-step p {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Contact CTA (small, in footer area now) */
+        .contact-bar {
+            background: linear-gradient(135deg, #fff5f5 0%, #f3e8ff 100%);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .contact-bar h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .contact-bar p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 5% 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand .logo-img {
+            width: 35px;
+            height: 35px;
+            font-size: 16px;
+        }
+
+        .footer-desc {
+            opacity: 0.7;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-contact {
+            margin-top: 10px;
+        }
+
+        .footer-contact a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="de" onclick="switchLang('de')">DE</button>
+        <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+        <button class="lang-btn" data-lang="fr" onclick="switchLang('fr')">FR</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-img">W</div>
+            Wurfel Web
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services" data-i18n="nav_services">Leistungen</a></li>
+            <li><a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
+            <li><a href="#process" data-i18n="nav_process">Ablauf</a></li>
+            <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge" data-i18n="hero_badge">Webdesign für kleine Unternehmen</div>
+            <h1 data-i18n="hero_title">Wir bauen Ihre <span>perfekte Website</span></h1>
+            <p data-i18n="hero_desc">Professionelle Websites für kleine Shops, Handwerker und lokale Unternehmen. Modern, schnell und mobil-optimiert.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary" data-i18n="hero_cta_primary">Jetzt anfragen</a>
+                <a href="#portfolio" class="btn btn-secondary" data-i18n="hero_cta_secondary">Projekte ansehen</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="section-header fade-in">
+            <h2 data-i18n="services_title">Unsere Leistungen</h2>
+            <p data-i18n="services_desc">Alles rund um Ihre digitale Präsenz — von der ersten Idee bis zur laufenden Pflege.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">🚀</div>
+                <h3 data-i18n="service1_title">Neue Website</h3>
+                <p data-i18n="service1_desc">Wir entwerfen und entwickeln Ihre Website von Grund auf — modern, responsiv und auf Ihr Unternehmen zugeschnitten.</p>
+                <span class="service-price" data-i18n="service1_price">Ab CHF 350</span>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🔄</div>
+                <h3 data-i18n="service2_title">Website erneuern</h3>
+                <p data-i18n="service2_desc">Ihre alte Website wirkt veraltet? Wir machen sie frisch, schneller und besser für Google & Kunden.</p>
+                <span class="service-price" data-i18n="service2_price">Ab CHF 250</span>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">🛠️</div>
+                <h3 data-i18n="service3_title">Wartung & Support</h3>
+                <p data-i18n="service3_desc">Wir kümmern uns um Updates, Sicherheit und kleine Änderungen — damit Sie sich auf Ihr Geschäft konzentrieren können.</p>
+                <span class="service-price" data-i18n="service3_price">CHF 20/Monat</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+        <div class="section-header fade-in">
+            <h2 data-i18n="portfolio_title">Unsere Projekte</h2>
+            <p data-i18n="portfolio_desc">Ein Beispiel unserer Arbeit — mehr Projekte folgen bald!</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in">
+                <div style="height:220px; background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">🧵</div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag">Ledermacher</span>
+                    <h3>textilreinigunganita.ch</h3>
+                    <p data-i18n="project1_desc">Demo-Website für einen Ledermacher. Klares Design, einfache Navigation und Kontaktmöglichkeiten.</p>
+                    <a href="https://textilreinigunganita.ch" target="_blank" class="portfolio-link" data-i18n="project_link">
+                        Website besuchen →
+                    </a>
+                </div>
+            </div>
+            <div class="portfolio-item fade-in" style="opacity:0.6;">
+                <div style="height:220px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display:flex; align-items:center; justify-content:center; color:white; font-size:3rem;">➕</div>
+                <div class="portfolio-info">
+                    <span class="portfolio-tag" data-i18n="coming_soon_tag">Demnächst</span>
+                    <h3 data-i18n="project2_title">Ihr Projekt hier?</h3>
+                    <p data-i18n="project2_desc">Wir suchen neue Kunden! Lassen Sie uns gemeinsam Ihre perfekte Website bauen.</p>
+                    <a href="#contact" class="portfolio-link" data-i18n="project2_link">
+                        Loslegen →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="section-header fade-in">
+            <h2 data-i18n="process_title">So funktioniert's</h2>
+            <p data-i18n="process_desc">In 4 einfachen Schritten zu Ihrer neuen Website.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step fade-in">
+                <div class="step-number">1</div>
+                <h3 data-i18n="step1_title">Kontakt</h3>
+                <p data-i18n="step1_desc">Sie erzählen uns von Ihrem Unternehmen und Ihren Wünschen.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">2</div>
+                <h3 data-i18n="step2_title">Konzept</h3>
+                <p data-i18n="step2_desc">Wir erstellen ein Design-Konzept und besprechen es mit Ihnen.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">3</div>
+                <h3 data-i18n="step3_title">Entwicklung</h3>
+                <p data-i18n="step3_desc">Wir bauen Ihre Website — schnell, sauber und professionell.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">4</div>
+                <h3 data-i18n="step4_title">Live</h3>
+                <p data-i18n="step4_desc">Ihre Website geht online — und wir sind weiterhin für Sie da.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">
+                    <div class="logo-img">W</div>
+                    Wurfel Web
+                </div>
+                <p class="footer-desc" data-i18n="footer_desc">
+                    Professionelle Websites für kleine Unternehmen, Shops und Handwerker in der Schweiz.
+                </p>
+                <div class="footer-contact" style="margin-top:20px;">
+                    <a href="mailto:hello@wurfelweb.ch">📧 hello@wurfelweb.ch</a><br>
+                    <a href="tel:+41000000000">📞 +41 XX XXX XX XX</a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_services">Leistungen</h4>
+                <a href="#services" data-i18n="footer_link1">Neue Website</a>
+                <a href="#services" data-i18n="footer_link2">Website erneuern</a>
+                <a href="#services" data-i18n="footer_link3">Wartung</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="footer_legal">Rechtliches</h4>
+                <a href="#" data-i18n="footer_imprint">Impressum</a>
+                <a href="#" data-i18n="footer_privacy">Datenschutz</a>
+                <a href="#" data-i18n="footer_agb">AGB</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Wurfel Web. <span data-i18n="footer_rights">Alle Rechte vorbehalten.</span>
+        </div>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            de: {
+                nav_services: "Leistungen",
+                nav_portfolio: "Portfolio",
+                nav_process: "Ablauf",
+                nav_contact: "Kontakt",
+                hero_badge: "Webdesign für kleine Unternehmen",
+                hero_title: "Wir bauen Ihre <span>perfekte Website</span>",
+                hero_desc: "Professionelle Websites für kleine Shops, Handwerker und lokale Unternehmen. Modern, schnell und mobil-optimiert.",
+                hero_cta_primary: "Jetzt anfragen",
+                hero_cta_secondary: "Projekte ansehen",
+                services_title: "Unsere Leistungen",
+                services_desc: "Alles rund um Ihre digitale Präsenz — von der ersten Idee bis zur laufenden Pflege.",
+                service1_title: "Neue Website",
+                service1_desc: "Wir entwerfen und entwickeln Ihre Website von Grund auf — modern, responsiv und auf Ihr Unternehmen zugeschnitten.",
+                service1_price: "Ab CHF 350",
+                service2_title: "Website erneuern",
+                service2_desc: "Ihre alte Website wirkt veraltet? Wir machen sie frisch, schneller und besser für Google & Kunden.",
+                service2_price: "Ab CHF 250",
+                service3_title: "Wartung & Support",
+                service3_desc: "Wir kümmern uns um Updates, Sicherheit und kleine Änderungen — damit Sie sich auf Ihr Geschäft konzentrieren können.",
+                service3_price: "CHF 20/Monat",
+                portfolio_title: "Unsere Projekte",
+                portfolio_desc: "Ein Beispiel unserer Arbeit — mehr Projekte folgen bald!",
+                project1_desc: "Demo-Website für einen Ledermacher. Klares Design, einfache Navigation und Kontaktmöglichkeiten.",
+                project_link: "Website besuchen →",
+                coming_soon_tag: "Demnächst",
+                project2_title: "Ihr Projekt hier?",
+                project2_desc: "Wir suchen neue Kunden! Lassen Sie uns gemeinsam Ihre perfekte Website bauen.",
+                project2_link: "Loslegen →",
+                process_title: "So funktioniert's",
+                process_desc: "In 4 einfachen Schritten zu Ihrer neuen Website.",
+                step1_title: "Kontakt",
+                step1_desc: "Sie erzählen uns von Ihrem Unternehmen und Ihren Wünschen.",
+                step2_title: "Konzept",
+                step2_desc: "Wir erstellen ein Design-Konzept und besprechen es mit Ihnen.",
+                step3_title: "Entwicklung",
+                step3_desc: "Wir bauen Ihre Website — schnell, sauber und professionell.",
+                step4_title: "Live",
+                step4_desc: "Ihre Website geht online — und wir sind weiterhin für Sie da.",
+                footer_desc: "Professionelle Websites für kleine Unternehmen, Shops und Handwerker in der Schweiz.",
+                footer_services: "Leistungen",
+                footer_link1: "Neue Website",
+                footer_link2: "Website erneuern",
+                footer_link3: "Wartung",
+                footer_legal: "Rechtliches",
+                footer_imprint: "Impressum",
+                footer_privacy: "Datenschutz",
+                footer_agb: "AGB",
+                footer_rights: "Alle Rechte vorbehalten."
+            },
+            en: {
+                nav_services: "Services",
+                nav_portfolio: "Portfolio",
+                nav_process: "Process",
+                nav_contact: "Contact",
+                hero_badge: "Webdesign for Small Businesses",
+                hero_title: "We build your <span>perfect website</span>",
+                hero_desc: "Professional websites for small shops, craftsmen and local businesses. Modern, fast and mobile-optimized.",
+                hero_cta_primary: "Get in touch",
+                hero_cta_secondary: "View projects",
+                services_title: "Our Services",
+                services_desc: "Everything for your digital presence — from the first idea to ongoing maintenance.",
+                service1_title: "New Website",
+                service1_desc: "We design and develop your website from scratch — modern, responsive and tailored to your business.",
+                service1_price: "From CHF 350",
+                service2_title: "Website Redesign",
+                service2_desc: "Your old website looks outdated? We make it fresh, faster and better for Google & customers.",
+                service2_price: "From CHF 250",
+                service3_title: "Maintenance & Support",
+                service3_desc: "We handle updates, security and small changes — so you can focus on your business.",
+                service3_price: "CHF 20/month",
+                portfolio_title: "Our Projects",
+                portfolio_desc: "An example of our work — more projects coming soon!",
+                project1_desc: "Demo website for a leather craftsman. Clean design, simple navigation and contact options.",
+                project_link: "Visit website →",
+                coming_soon_tag: "Coming Soon",
+                project2_title: "Your project here?",
+                project2_desc: "We're looking for new clients! Let's build your perfect website together.",
+                project2_link: "Get started →",
+                process_title: "How it works",
+                process_desc: "Your new website in 4 simple steps.",
+                step1_title: "Contact",
+                step1_desc: "You tell us about your business and your wishes.",
+                step2_title: "Concept",
+                step2_desc: "We create a design concept and discuss it with you.",
+                step3_title: "Development",
+                step3_desc: "We build your website — fast, clean and professional.",
+                step4_title: "Go Live",
+                step4_desc: "Your website goes online — and we're still here for you.",
+                footer_desc: "Professional websites for small businesses, shops and craftsmen in Switzerland.",
+                footer_services: "Services",
+                footer_link1: "New Website",
+                footer_link2: "Website Redesign",
+                footer_link3: "Maintenance",
+                footer_legal: "Legal",
+                footer_imprint: "Imprint",
+                footer_privacy: "Privacy Policy",
+                footer_agb: "Terms",
+                footer_rights: "All rights reserved."
+            },
+            fr: {
+                nav_services: "Services",
+                nav_portfolio: "Portfolio",
+                nav_process: "Processus",
+                nav_contact: "Contact",
+                hero_badge: "Webdesign pour Petites Entreprises",
+                hero_title: "Nous construisons votre <span>site web parfait</span>",
+                hero_desc: "Sites web professionnels pour petits commerces, artisans et entreprises locales. Moderne, rapide et optimisé mobile.",
+                hero_cta_primary: "Contactez-nous",
+                hero_cta_secondary: "Voir les projets",
+                services_title: "Nos Services",
+                services_desc: "Tout pour votre présence digitale — de la première idée à la maintenance continue.",
+                service1_title: "Nouveau Site Web",
+                service1_desc: "Nous concevons et développons votre site web from scratch — moderne, responsive et adapté à votre entreprise.",
+                service1_price: "Dès CHF 350",
+                service2_title: "Rénover le Site",
+                service2_desc: "Votre ancien site semble dépassé? Nous le rafraîchissons, accélérons et optimisons pour Google & clients.",
+                service2_price: "Dès CHF 250",
+                service3_title: "Maintenance & Support",
+                service3_desc: "Nous gérons les mises à jour, la sécurité et les petits changements — pour que vous puissiez vous concentrer sur votre business.",
+                service3_price: "CHF 50/mois",
+                portfolio_title: "Nos Projets",
+                portfolio_desc: "Un exemple de notre travail — plus de projets bientôt!",
+                project1_desc: "Site web démo pour un artisan cuir. Design clair, navigation simple et options de contact.",
+                project_link: "Visiter le site →",
+                coming_soon_tag: "Bientôt",
+                project2_title: "Votre projet ici?",
+                project2_desc: "Nous cherchons de nouveaux clients! Construisons ensemble votre site web parfait.",
+                project2_link: "Commencer →",
+                process_title: "Comment ça marche",
+                process_desc: "Votre nouveau site web en 4 étapes simples.",
+                step1_title: "Contact",
+                step1_desc: "Vous nous parlez de votre entreprise et de vos souhaits.",
+                step2_title: "Concept",
+                step2_desc: "Nous créons un concept de design et le discutons avec vous.",
+                step3_title: "Développement",
+                step3_desc: "Nous construisons votre site web — rapide, propre et professionnel.",
+                step4_title: "En Ligne",
+                step4_desc: "Votre site web est en ligne — et nous restons à vos côtés.",
+                footer_desc: "Sites web professionnels pour petites entreprises, commerces et artisans en Suisse.",
+                footer_services: "Services",
+                footer_link1: "Nouveau Site",
+                footer_link2: "Rénover le Site",
+                footer_link3: "Maintenance",
+                footer_legal: "Légal",
+                footer_imprint: "Mentions Légales",
+                footer_privacy: "Politique de Confidentialité",
+                footer_agb: "CGV",
+                footer_rights: "Tous droits réservés."
+            }
+        };
+
+        let currentLang = 'de';
+
+        function switchLang(lang) {
+            currentLang = lang;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) {
+                    if (key === 'hero_title') {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+
+            document.documentElement.lang = lang;
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
